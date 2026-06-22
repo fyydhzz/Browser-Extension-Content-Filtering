@@ -1,0 +1,50 @@
+{
+  "brands": [
+    "pornhub.com",
+    "xvideos.com",
+    "hentai.com",
+    "uwin33myr3.com"
+  ],
+  "keywords": [
+    "porn",
+    "xxx",
+    "hentai",
+    "baccarat",
+    "roulette",
+    "casino",
+    "slots",
+    "slot",
+    "sportsbook",
+    "gambling",
+    "casinos"
+  ],
+  "suggestedKeywords": [
+    "odds",
+    "uwinee",
+    "bonus",
+    "betting",
+    "lottery"
+  ],
+  "rejectedKeywords": [],
+  "wordFrequency": {
+    "casino": 72,
+    "slot": 63,
+    "uwinee": 50,
+    "slots": 11,
+    "betting": 10,
+    "baccarat": 6,
+    "odds": 5,
+    "casinos": 5,
+    "bonus": 5,
+    "lottery": 5,
+    "roulette": 4,
+    "sportsbook": 4,
+    "bonuses": 4,
+    "dealers": 3,
+    "9ibkiss": 3,
+    "uwinees": 3,
+    "gambling": 3
+  },
+  "whitelist": [],
+  "reviewQueue": []
+}

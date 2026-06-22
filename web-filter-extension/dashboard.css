@@ -1,0 +1,1180 @@
+/* ========================================
+   🌌 GLOBAL
+======================================== */
+
+body {
+
+  margin: 0;
+
+  padding: 0;
+
+  font-family: Arial, sans-serif;
+
+  background:
+    linear-gradient(
+      180deg,
+      #160000 0%,
+      #0d0000 35%,
+      #050505 100%
+    );
+
+  color: white;
+
+  min-height: 100vh;
+}
+
+/* ========================================
+   🛡 HEADER
+======================================== */
+
+.dashboard-header {
+
+  width: 100%;
+
+  padding: 55px 20px 35px;
+
+  text-align: center;
+}
+
+.brand-container h1 {
+
+  margin: 0;
+
+  font-size: 72px;
+
+  font-weight: bold;
+
+  letter-spacing: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  background-clip: text;
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  text-shadow:
+    0 0 35px rgba(255,120,0,0.22);
+}
+
+.brand-container p {
+
+  margin-top: 15px;
+
+  color: #bdbdbd;
+
+  font-size: 22px;
+
+  letter-spacing: 1px;
+}
+
+/* ========================================
+   📊 STATS
+======================================== */
+
+.stats-container {
+
+  width: 95%;
+
+  margin: auto;
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(240px, 1fr));
+
+  gap: 20px;
+}
+
+.stat-card {
+
+  background:
+    rgba(255,255,255,0.03);
+
+  border-radius: 24px;
+
+  padding: 30px;
+
+  border:
+    1px solid rgba(255,120,0,0.08);
+
+  box-shadow:
+    0 0 30px rgba(0,0,0,0.4);
+
+  transition: 0.3s;
+
+  backdrop-filter: blur(8px);
+}
+
+.stat-card:hover {
+
+  transform:
+    translateY(-5px);
+
+  border:
+    1px solid rgba(255,120,0,0.2);
+
+  box-shadow:
+    0 0 35px rgba(255,120,0,0.18);
+}
+
+.stat-card h2 {
+
+  margin-top: 0;
+
+  color: #ffffff;
+
+  font-size: 28px;
+
+  margin-bottom: 20px;
+}
+
+.stat-card p {
+
+  margin-bottom: 0;
+
+  font-size: 64px;
+
+  font-weight: bold;
+}
+
+/* ========================================
+   🚨 RISK COLORS
+======================================== */
+
+.danger-card p {
+
+  color: #ff1744;
+}
+
+.high-card p {
+
+  color: #ff9800;
+}
+
+.medium-card p {
+
+  color: #ffe600;
+}
+
+/* ========================================
+   📦 ANALYTICS SECTIONS
+======================================== */
+
+.analytics-section,
+.logs-section {
+
+  width: 95%;
+
+  margin: 35px auto;
+
+  background:
+    rgba(255,255,255,0.03);
+
+  border-radius: 24px;
+
+  padding: 30px;
+
+  border:
+    1px solid rgba(255,120,0,0.08);
+
+  box-shadow:
+    0 0 35px rgba(0,0,0,0.35);
+
+  backdrop-filter: blur(8px);
+}
+
+.analytics-section h2,
+.logs-section h2 {
+
+  margin-top: 0;
+
+  margin-bottom: 25px;
+
+  font-size: 40px;
+
+  font-weight: bold;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  background-clip: text;
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================================
+   📈 CHART
+======================================== */
+
+.chart-container {
+
+  width: 100%;
+
+  height: 420px;
+
+  background:
+    rgba(255,255,255,0.02);
+
+  border-radius: 22px;
+
+  padding: 20px;
+
+  border:
+    1px solid rgba(255,120,0,0.05);
+}
+
+#threatChart {
+
+  width: 100% !important;
+
+  height: 100% !important;
+}
+
+/* ========================================
+   🛡 CONTROL PANEL
+======================================== */
+
+.control-panel {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 20px;
+
+  flex-wrap: wrap;
+}
+
+.control-panel p {
+
+  margin: 0;
+
+  font-size: 20px;
+
+  font-weight: bold;
+}
+
+#dashboard-status {
+
+  margin-left: 10px;
+}
+
+/* ========================================
+   🔘 CONTROL BUTTONS
+======================================== */
+
+#enable-btn,
+#disable-btn {
+
+  border: none;
+
+  padding: 14px 24px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  font-size: 14px;
+
+  transition: 0.3s;
+}
+
+#enable-btn {
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  color: white;
+
+  box-shadow:
+    0 0 22px rgba(255,120,0,0.22);
+}
+
+#enable-btn:hover {
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 0 35px rgba(255,120,0,0.4);
+}
+
+#disable-btn {
+
+  background:
+    linear-gradient(
+      90deg,
+      #7f0000,
+      #c62828
+    );
+
+  color: white;
+
+  box-shadow:
+    0 0 18px rgba(255,0,0,0.15);
+}
+
+#disable-btn:hover {
+
+  transform:
+    translateY(-2px);
+
+  box-shadow:
+    0 0 28px rgba(255,0,0,0.25);
+}
+
+/* ========================================
+   📋 TABLES
+======================================== */
+
+table {
+
+  width: 100%;
+
+  border-collapse: collapse;
+}
+
+thead {
+
+  background:
+    rgba(255,255,255,0.04);
+}
+
+th {
+
+  padding: 18px;
+
+  text-align: left;
+
+  color: #ff9800;
+
+  font-size: 18px;
+
+  letter-spacing: 0.5px;
+}
+
+td {
+
+  padding: 18px;
+
+  border-bottom:
+    1px solid rgba(255,255,255,0.06);
+
+  font-size: 15px;
+
+  vertical-align: top;
+}
+
+tr {
+
+  transition: 0.25s;
+}
+
+tr:hover {
+
+  background:
+    rgba(255,255,255,0.03);
+}
+
+/* ========================================
+   🚨 THREAT LEVELS
+======================================== */
+
+.danger {
+
+  color: #ff1744;
+
+  font-weight: bold;
+}
+
+.high {
+
+  color: #ff9800;
+
+  font-weight: bold;
+}
+
+.low {
+
+  color: #ffe600;
+
+  font-weight: bold;
+}
+
+/* ========================================
+   📋 LISTS
+======================================== */
+
+ul {
+
+  margin: 0;
+
+  padding-left: 20px;
+}
+
+li {
+
+  margin-bottom: 6px;
+}
+
+/* ========================================
+   🔘 APPROVAL BUTTONS
+======================================== */
+
+.approve-btn,
+.reject-btn {
+
+  border: none;
+
+  padding: 10px 14px;
+
+  border-radius: 10px;
+
+  color: white;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  margin-right: 8px;
+
+  transition: 0.3s;
+}
+
+.approve-btn {
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  box-shadow:
+    0 0 15px rgba(255,120,0,0.22);
+}
+
+.approve-btn:hover {
+
+  transform:
+    scale(1.03);
+
+  box-shadow:
+    0 0 28px rgba(255,120,0,0.38);
+}
+
+.reject-btn {
+
+  background:
+    linear-gradient(
+      90deg,
+      #7f0000,
+      #c62828
+    );
+
+  box-shadow:
+    0 0 12px rgba(255,0,0,0.12);
+}
+
+.reject-btn:hover {
+
+  transform:
+    scale(1.03);
+
+  box-shadow:
+    0 0 22px rgba(255,0,0,0.22);
+}
+
+/* ========================================
+   📜 SCROLLBAR
+======================================== */
+
+::-webkit-scrollbar {
+
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+
+  background:
+    #ff6d00;
+
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+
+  background:
+    #111111;
+}
+
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .brand-container h1 {
+
+    font-size: 48px;
+  }
+
+  .brand-container p {
+
+    font-size: 18px;
+  }
+
+  .stat-card p {
+
+    font-size: 48px;
+  }
+
+  .analytics-section h2,
+  .logs-section h2 {
+
+    font-size: 28px;
+  }
+
+  .chart-container {
+
+    height: 320px;
+  }
+
+  th,
+  td {
+
+    font-size: 13px;
+
+    padding: 12px;
+  }
+}
+
+/* ========================================
+   🛡 DASHBOARD TOGGLE
+======================================== */
+
+.dashboard-toggle-wrapper {
+
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+
+  align-items: center;
+
+  padding-top: 10px;
+
+  gap: 18px;
+}
+
+.dashboard-switch {
+
+  position: relative;
+
+  display: inline-block;
+
+  width: 90px;
+
+  height: 50px;
+}
+
+.dashboard-switch input {
+
+  opacity: 0;
+
+  width: 0;
+
+  height: 0;
+}
+
+.dashboard-slider {
+
+  position: absolute;
+
+  cursor: pointer;
+
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background:
+    #4a0000;
+
+  transition: 0.4s;
+
+  border-radius: 50px;
+
+  box-shadow:
+    inset 0 0 10px rgba(0,0,0,0.5);
+}
+
+.dashboard-slider:before {
+
+  position: absolute;
+
+  content: "";
+
+  height: 38px;
+
+  width: 38px;
+
+  left: 6px;
+
+  bottom: 6px;
+
+  background: white;
+
+  transition: 0.4s;
+
+  border-radius: 50%;
+}
+
+.dashboard-switch input:checked
++ .dashboard-slider {
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  box-shadow:
+    0 0 25px rgba(255,120,0,0.5);
+}
+
+.dashboard-switch input:checked
++ .dashboard-slider:before {
+
+  transform:
+    translateX(40px);
+}
+
+/* ========================================
+   📡 STATUS TEXT
+======================================== */
+
+#dashboard-status-text {
+
+  margin: 0;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  letter-spacing: 1px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  background-clip: text;
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================================
+   🚨 THREAT MODAL
+======================================== */
+
+.threat-modal {
+
+  display: none;
+
+  position: fixed;
+
+  z-index: 9999;
+
+  left: 0;
+  top: 0;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: auto;
+
+  background:
+    rgba(0,0,0,0.75);
+
+  backdrop-filter: blur(6px);
+
+  animation:
+    fadeIn 0.3s ease;
+}
+
+/* ========================================
+   📦 MODAL CONTENT
+======================================== */
+
+.threat-modal-content {
+
+  position: relative;
+
+  background:
+    linear-gradient(
+      180deg,
+      #1a0000 0%,
+      #120000 35%,
+      #080808 100%
+    );
+
+  margin: 5% auto;
+
+  padding: 35px;
+
+  width: 80%;
+
+  max-width: 900px;
+
+  border-radius: 24px;
+
+  border:
+    1px solid rgba(255,120,0,0.15);
+
+  box-shadow:
+    0 0 40px rgba(255,120,0,0.18);
+
+  animation:
+    modalSlide 0.35s ease;
+}
+
+/* ========================================
+   ❌ CLOSE BUTTON
+======================================== */
+
+.close-modal {
+
+  position: absolute;
+
+  top: 18px;
+  right: 24px;
+
+  color: #ff9800;
+
+  font-size: 34px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.close-modal:hover {
+
+  color: #ff3d00;
+
+  transform:
+    scale(1.1);
+}
+
+/* ========================================
+   🛡 MODAL TITLE
+======================================== */
+
+.threat-modal-content h2 {
+
+  margin-top: 0;
+
+  margin-bottom: 35px;
+
+  font-size: 42px;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff3d00,
+      #ff9800
+    );
+
+  background-clip: text;
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+/* ========================================
+   📄 MODAL SECTION
+======================================== */
+
+.modal-section {
+
+  margin-bottom: 28px;
+
+  padding: 20px;
+
+  border-radius: 18px;
+
+  background:
+    rgba(255,255,255,0.03);
+
+  border:
+    1px solid rgba(255,120,0,0.08);
+}
+
+.modal-section h3 {
+
+  margin-top: 0;
+
+  color: #ff9800;
+
+  margin-bottom: 14px;
+
+  font-size: 20px;
+}
+
+.modal-section p {
+
+  margin: 0;
+
+  color: #f0f0f0;
+
+  line-height: 1.7;
+
+  word-break: break-word;
+}
+
+/* ========================================
+   📋 MODAL LISTS
+======================================== */
+
+#modal-phrases,
+#modal-flags,
+#modal-keywords,
+#modal-ocr-keywords,
+#modal-ocr-phrases,
+#modal-visual-labels,
+#modal-visual-image-list {
+
+  margin: 0;
+
+  padding-left: 22px;
+}
+
+#modal-phrases li,
+#modal-flags li,
+#modal-keywords li,
+#modal-ocr-keywords li,
+#modal-ocr-phrases li,
+#modal-visual-labels li,
+#modal-visual-image-list li {
+
+  margin-bottom: 10px;
+
+  color: #ffb74d;
+}
+
+.modal-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 18px;
+  margin-bottom: 18px;
+}
+
+.modal-visual-grid p {
+  min-width: 0;
+}
+
+/* ========================================
+   🖱 CLICKABLE LOG ROWS
+======================================== */
+
+#logs-body tr {
+
+  cursor: pointer;
+}
+
+/* ========================================
+   ✨ ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+
+  from {
+
+    opacity: 0;
+  }
+
+  to {
+
+    opacity: 1;
+  }
+}
+
+@keyframes modalSlide {
+
+  from {
+
+    opacity: 0;
+
+    transform:
+      translateY(-25px);
+  }
+
+  to {
+
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+}
+
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .threat-modal-content {
+
+    width: 92%;
+
+    padding: 22px;
+  }
+
+  .threat-modal-content h2 {
+
+    font-size: 30px;
+  }
+
+  .modal-visual-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   📈 TIMELINE CHART
+======================================== */
+
+.chart-container {
+
+  width: 100%;
+
+  height: 450px;
+
+  padding: 20px;
+
+  background:
+    rgba(255,255,255,0.02);
+
+  border-radius: 20px;
+}
+
+/* ========================================
+   🚨 THREAT SPIKE ALERT
+======================================== */
+
+.spike-alert {
+
+  display: none;
+
+  margin: 30px 0;
+
+  padding: 22px;
+
+  border-radius: 18px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff1744,
+      #ff9800
+    );
+
+  color: white;
+
+  font-size: 24px;
+
+  font-weight: bold;
+
+  text-align: center;
+
+  box-shadow:
+    0 0 25px rgba(255,50,50,0.45);
+
+  animation:
+    spikePulse 1.5s infinite;
+}
+
+/* ========================================
+   🚨 PULSE EFFECT
+======================================== */
+
+@keyframes spikePulse {
+
+  0% {
+
+    transform: scale(1);
+
+    opacity: 1;
+  }
+
+  50% {
+
+    transform: scale(1.02);
+
+    opacity: 0.92;
+  }
+
+  100% {
+
+    transform: scale(1);
+
+    opacity: 1;
+  }
+}
+/* ========================================
+   PHASE 1.5 CALIBRATED THREAT LEVELS
+======================================== */
+
+.critical-card p {
+  color: #ff0033;
+}
+
+.critical {
+  color: #ff0033;
+  font-weight: bold;
+}
+
+.dangerous {
+  color: #ff1744;
+  font-weight: bold;
+}
+
+.high-risk {
+  color: #ff9800;
+  font-weight: bold;
+}
+
+.elevated,
+.medium,
+.low {
+  color: #ffe600;
+  font-weight: bold;
+}
+
+.stats-container {
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+}
+
+/* ========================================
+   🧠 OCR INTELLIGENCE OVERVIEW
+======================================== */
+
+.ocr-overview-grid {
+
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(250px, 1fr));
+
+  gap: 20px;
+}
+
+.ocr-card {
+
+  background:
+    rgba(255,255,255,0.025);
+
+  border:
+    1px solid rgba(255,120,0,0.08);
+
+  border-radius: 20px;
+
+  padding: 30px;
+
+  transition: 0.3s;
+}
+
+.ocr-card:hover {
+
+  transform:
+    translateY(-4px);
+
+  border:
+    1px solid rgba(255,120,0,0.18);
+
+  box-shadow:
+    0 0 25px rgba(255,120,0,0.12);
+}
+
+.ocr-card h3 {
+
+  margin-top: 0;
+
+  color: #ff9800;
+
+  font-size: 24px;
+}
+
+.ocr-card p {
+
+  margin-bottom: 0;
+
+  font-size: 58px;
+
+  font-weight: bold;
+
+  color: white;
+}
+
+/* ========================================
+   🧠 OCR MODAL INTELLIGENCE
+======================================== */
+
+.ocr-preview-box {
+
+  margin-top: 10px;
+
+  margin-bottom: 18px;
+
+  padding: 14px;
+
+  max-height: 160px;
+
+  overflow-y: auto;
+
+  border-radius: 12px;
+
+  background:
+    rgba(255,255,255,0.03);
+
+  border:
+    1px solid rgba(255,120,0,0.08);
+
+  line-height: 1.6;
+
+  font-size: 14px;
+
+  color: #dddddd;
+}

@@ -1,0 +1,145 @@
+﻿<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Threat Blocked</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+
+<body>
+  <main class="threat-card">
+    <div class="warning-icon">AEGIS WEB</div>
+
+    <h1>Access Blocked</h1>
+
+    <p class="subtitle">
+      This website was identified as potentially harmful.
+    </p>
+
+    <section class="risk-section">
+      <h2>Threat Classification</h2>
+      <div id="classification" class="classification">HIGH RISK</div>
+      <div id="category" class="category">Suspicious Domain</div>
+    </section>
+
+    <section class="risk-section">
+      <h2>Risk Score</h2>
+      <div class="risk-bar-container">
+        <div id="risk-bar" class="risk-bar"></div>
+      </div>
+      <div id="risk-score" class="risk-score">0</div>
+      <div id="risk-summary" class="risk-summary"></div>
+    </section>
+
+    <section class="risk-section">
+      <h2>Blocked URL</h2>
+      <div id="blocked-url" class="url-box"></div>
+    </section>
+
+    <section class="risk-section">
+      <h2>Signal Summary</h2>
+      <ul id="score-breakdown"></ul>
+      <div id="density-summary" class="density-summary"></div>
+    </section>
+
+    <section class="risk-section">
+      <h2>Detected Phrases</h2>
+      <ul id="phrases-list"></ul>
+    </section>
+
+    <section class="risk-section">
+      <h2>Detected Keywords</h2>
+      <ul id="keywords-list"></ul>
+    </section>
+
+    <section class="risk-section">
+      <h2>URL Intelligence</h2>
+      <ul id="flags-list"></ul>
+    </section>
+
+    <section class="risk-section">
+      <h2>Threat Explanation</h2>
+      <p id="explanation" class="explanation">
+        This page was blocked because multiple suspicious behavioral indicators were detected.
+      </p>
+    </section>
+
+    <section class="risk-section">
+  <h2>OCR Detection Summary</h2>
+
+  <div id="ocr-summary">
+
+    <p>
+      <strong>OCR Confidence:</strong>
+      <span id="ocr-confidence">None</span>
+    </p>
+
+    <p>
+      <strong>OCR Threat Score:</strong>
+      <span id="ocr-score">0</span>
+    </p>
+
+    <p><strong>Detected OCR Keywords</strong></p>
+
+    <ul id="ocr-keywords">
+      <li>No OCR keywords detected.</li>
+    </ul>
+
+    <p><strong>Detected OCR Phrases</strong></p>
+
+    <ul id="ocr-phrases">
+      <li>No OCR phrases detected.</li>
+    </ul>
+
+  </div>
+</section>
+
+    <section class="risk-section">
+      <h2>Visual Intelligence Summary</h2>
+      <div id="visual-summary">
+        <p>
+          <strong>Adult Probability:</strong>
+          <span id="visual-adult">0</span>
+        </p>
+        <p>
+          <strong>Gambling Probability:</strong>
+          <span id="visual-gambling">0</span>
+        </p>
+        <p>
+          <strong>Visual Category:</strong>
+          <span id="visual-category">SAFE</span>
+        </p>
+        <p>
+          <strong>Confidence:</strong>
+          <span id="visual-confidence">None</span>
+        </p>
+        <p>
+          <strong>Suppression:</strong>
+          <span id="visual-suppression">None</span>
+        </p>
+        <p>
+          <strong>Visual Contribution:</strong>
+          <span id="visual-score">0</span>
+        </p>
+        <p>
+          <strong>Images Analyzed:</strong>
+          <span id="visual-images">0</span>
+        </p>
+        <p><strong>Labels</strong></p>
+        <ul id="visual-labels">
+          <li>No visual labels detected.</li>
+        </ul>
+        <p><strong>Analyzed Images</strong></p>
+        <ul id="visual-images-list">
+          <li>No visual image records stored.</li>
+        </ul>
+      </div>
+    </section>
+
+    <button id="safe-button">Return to Safety</button>
+  </main>
+
+  <script src="blocked.js"></script>
+</body>
+
+</html>

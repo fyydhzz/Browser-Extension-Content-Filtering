@@ -1,0 +1,6 @@
+node_modules/
+web-filter-extension/node_modules/
+web-filter-server/node_modules/
+
+*.log
+.env

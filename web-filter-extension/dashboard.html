@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AEGIS WEB Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+  <header class="dashboard-header">
+    <div class="brand-container">
+      <h1>AEGIS WEB</h1>
+      <p>Adaptive Threat Intelligence Platform</p>
+    </div>
+  </header>
+
+  <section class="stats-container">
+    <div class="stat-card">
+      <h2>Total Logs</h2>
+      <p id="total-count">0</p>
+    </div>
+
+    <div class="stat-card critical-card">
+      <h2>Critical</h2>
+      <p id="critical-count">0</p>
+    </div>
+
+    <div class="stat-card danger-card">
+      <h2>Dangerous</h2>
+      <p id="danger-count">0</p>
+    </div>
+
+    <div class="stat-card high-card">
+      <h2>High Risk</h2>
+      <p id="high-count">0</p>
+    </div>
+
+    <div class="stat-card medium-card">
+      <h2>Medium Risk</h2>
+      <p id="medium-count">0</p>
+    </div>
+
+  </section>
+
+<section class="analytics-section">
+
+  <h2>OCR Intelligence Overview</h2>
+
+  <div class="ocr-overview-grid">
+
+    <div class="ocr-card">
+      <h3>OCR Detections</h3>
+      <p id="ocr-count">0</p>
+    </div>
+
+    <div class="ocr-card">
+      <h3>OCR Blocks</h3>
+      <p id="ocr-blocks">0</p>
+    </div>
+
+    <div class="ocr-card">
+      <h3>High Confidence</h3>
+      <p id="ocr-high-confidence">0</p>
+    </div>
+
+  </div>
+
+</section>
+
+  <section class="analytics-section">
+    <h2>Protection Control</h2>
+    <div class="dashboard-toggle-wrapper">
+      <label class="dashboard-switch">
+        <input type="checkbox" id="dashboard-toggle">
+        <span class="dashboard-slider"></span>
+      </label>
+      <p id="dashboard-status-text">PROTECTION ACTIVE</p>
+    </div>
+  </section>
+
+  <section class="analytics-section">
+    <h2>Threat Analytics</h2>
+    <div class="chart-container">
+      <canvas id="threatChart"></canvas>
+    </div>
+  </section>
+
+  <section id="spike-alert" class="spike-alert">
+    HIGH THREAT ACTIVITY DETECTED
+  </section>
+
+  <section class="analytics-section">
+    <h2>Threat Timeline Analytics</h2>
+    <div class="chart-container">
+      <canvas id="timelineChart"></canvas>
+    </div>
+  </section>
+
+  <section class="analytics-section">
+    <h2>Top Detected Threat Phrases</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Phrase</th>
+          <th>Detection Count</th>
+        </tr>
+      </thead>
+      <tbody id="phrase-body"></tbody>
+    </table>
+  </section>
+
+  <section class="analytics-section">
+  <h2>Top OCR Keywords</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>OCR Keyword</th>
+        <th>Detection Count</th>
+      </tr>
+    </thead>
+
+    <tbody id="ocr-body"></tbody>
+  </table>
+</section>
+
+  <section class="analytics-section">
+    <h2>URL Intelligence Analytics</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>URL Intelligence Pattern</th>
+          <th>Detection Count</th>
+        </tr>
+      </thead>
+      <tbody id="url-body"></tbody>
+    </table>
+  </section>
+
+  <section class="analytics-section">
+    <h2>Suggested Keyword Approval Panel</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Keyword</th>
+          <th>Frequency</th>
+          <th>Confidence</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="approval-body"></tbody>
+    </table>
+  </section>
+
+  <section class="analytics-section">
+    <h2>Review Queue</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>Risk Score</th>
+          <th>Threat Level</th>
+          <th>Category</th>
+          <th>Confidence</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="review-body"></tbody>
+    </table>
+  </section>
+
+  <section class="analytics-section">
+    <h2>Whitelist</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Domain</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="whitelist-body"></tbody>
+    </table>
+  </section>
+
+  <section class="logs-section">
+    <h2>Threat Logs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>URL</th>
+          <th>Risk Score</th>
+          <th>Threat Level</th>
+          <th>Category</th>
+          <th>Detected Phrases</th>
+          <th>URL Intelligence</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="logs-body"></tbody>
+    </table>
+  </section>
+
+  <script src="chart.js"></script>
+
+  <div id="threat-modal" class="threat-modal">
+    <div class="threat-modal-content">
+      <span id="close-modal" class="close-modal">x</span>
+
+      <h2>Threat Investigation</h2>
+
+      <div class="modal-section">
+        <h3>URL</h3>
+        <p id="modal-url">Unknown</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Threat Level</h3>
+        <p id="modal-level">Unknown</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Threat Category</h3>
+        <p id="modal-category">Unknown</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Risk Score</h3>
+        <p id="modal-score">0</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Signal Summary</h3>
+        <ul id="modal-breakdown"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Detected Phrases</h3>
+        <ul id="modal-phrases"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Detected Keywords</h3>
+        <ul id="modal-keywords"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>URL Intelligence</h3>
+        <ul id="modal-flags"></ul>
+      </div>
+
+      <div class="modal-section">
+
+  <h3>OCR Intelligence</h3>
+
+  <p>
+    <strong>OCR Confidence:</strong>
+    <span id="modal-ocr-confidence">None</span>
+  </p>
+
+  <p>
+    <strong>OCR Threat Score:</strong>
+    <span id="modal-ocr-score">0</span>
+  </p>
+
+  <p>
+    <strong>OCR Extracted Preview</strong>
+  </p>
+
+  <div id="modal-ocr-preview" class="ocr-preview-box">
+    No OCR preview available.
+  </div>
+
+  <p>
+    <strong>Detected OCR Keywords</strong>
+  </p>
+
+  <ul id="modal-ocr-keywords"></ul>
+
+  <p>
+    <strong>Detected OCR Phrases</strong>
+  </p>
+
+  <ul id="modal-ocr-phrases"></ul>
+
+</div>
+
+      <div class="modal-section">
+        <h3>Visual Intelligence</h3>
+
+        <div class="modal-visual-grid">
+          <p>
+            <strong>Adult Probability:</strong>
+            <span id="modal-visual-adult">0%</span>
+          </p>
+
+          <p>
+            <strong>Gambling Probability:</strong>
+            <span id="modal-visual-gambling">0%</span>
+          </p>
+
+          <p>
+            <strong>Visual Category:</strong>
+            <span id="modal-visual-category">SAFE</span>
+          </p>
+
+          <p>
+            <strong>Confidence:</strong>
+            <span id="modal-visual-confidence">None</span>
+          </p>
+
+          <p>
+            <strong>Suppression:</strong>
+            <span id="modal-visual-suppression">None</span>
+          </p>
+
+          <p>
+            <strong>Visual Contribution:</strong>
+            <span id="modal-visual-score">0 weighted / 0 raw</span>
+          </p>
+
+          <p>
+            <strong>Images Analyzed:</strong>
+            <span id="modal-visual-images">0</span>
+          </p>
+        </div>
+
+        <p>
+          <strong>Detected Visual Labels</strong>
+        </p>
+        <ul id="modal-visual-labels"></ul>
+
+        <p>
+          <strong>Analyzed Image Evidence</strong>
+        </p>
+        <ul id="modal-visual-image-list"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h3>Detection Time</h3>
+        <p id="modal-time">Unknown</p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Threat Explanation</h3>
+        <p id="modal-explanation">
+          This threat was identified through adaptive intelligence and behavioral analysis.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="adaptive-intel.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+
+</html>

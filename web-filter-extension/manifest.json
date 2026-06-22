@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+
+  "name": "AEGIS WEB",
+
+  "version": "3.0",
+
+  "description": "Blocks adult and gambling websites with self-updating intelligent cybersecurity monitoring system and SOC dashboard.",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "scripting",
+    "notifications",
+    "alarms",
+    "offscreen"
+  ],
+
+  "host_permissions": [
+    "<all_urls>"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+
+    "default_icon": {
+      "16": "icon2.png",
+      "48": "icon2.png",
+      "128": "icon2.png"
+    }
+  },
+
+  "icons": {
+    "16": "icon2.png",
+    "48": "icon2.png",
+    "128": "icon2.png"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+
+      "js": [
+        "content.bundle.js"
+      ],
+
+      "run_at": "document_end"
+    }
+  ],
+
+  "web_accessible_resources": [
+    {
+      "resources": [
+
+        "blocked.html",
+        "blocked.css",
+        "blocked.js",
+
+        "dashboard.html",
+        "dashboard.css",
+        "dashboard.js",
+        "adaptive-intel.js",
+        "popup.html",
+        "popup.css",
+        "popup.js",
+
+        "icon2.png"
+      ],
+
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
+

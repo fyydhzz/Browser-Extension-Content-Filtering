@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AEGIS WEB</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="tabs">
+    <button class="tab-btn active" id="controlBtn">CONTROL</button>
+    <button class="tab-btn" id="logsBtn">LOGS</button>
+    <button class="tab-btn" id="keywordsBtn">INTEL</button>
+  </div>
+
+  <section id="control" class="tab-content show">
+    <header class="popup-header">
+      <h2>AEGIS WEB</h2>
+      <p>Threat Intelligence Engine</p>
+    </header>
+
+    <div class="control-container">
+      <label class="switch" title="Toggle protection">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+      </label>
+
+      <p id="status">Loading...</p>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span>Total Logs</span>
+          <strong id="popup-total">0</strong>
+        </div>
+
+        <div class="summary-card">
+          <span>Critical</span>
+          <strong id="popup-critical">0</strong>
+        </div>
+      </div>
+
+      <div class="latest-card">
+        <span>Latest Threat</span>
+        <strong id="popup-latest-level">None</strong>
+        <small id="popup-latest-url">No recent threat detected.</small>
+      </div>
+
+      <button id="dashboard-btn">OPEN THREAT DASHBOARD</button>
+    </div>
+  </section>
+
+  <section id="logs" class="tab-content">
+    <h2>THREAT LOGS</h2>
+    <div id="logList">Loading logs...</div>
+  </section>
+
+  <section id="keywords" class="tab-content">
+    <h2>ADAPTIVE INTEL</h2>
+    <div id="keywordList">Loading suggestions...</div>
+  </section>
+
+  <script src="adaptive-intel.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
